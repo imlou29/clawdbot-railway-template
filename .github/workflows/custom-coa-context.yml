@@ -1,0 +1,29 @@
+name: Custom COA routing and live-context preservation
+on:
+  pull_request:
+    paths:
+      - AGENTS.md
+      - skills/tegridy-coa-lookup/**
+      - scripts/custom-coa-context.mjs
+      - test/custom-coa-context.test.mjs
+      - src/server.js
+      - .github/workflows/custom-coa-context.yml
+  push:
+    branches: [main]
+    paths:
+      - AGENTS.md
+      - skills/tegridy-coa-lookup/**
+      - scripts/custom-coa-context.mjs
+      - test/custom-coa-context.test.mjs
+      - src/server.js
+      - .github/workflows/custom-coa-context.yml
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check src/server.js
+      - run: node --test test/custom-coa-context.test.mjs test/coa-catalog.test.mjs
