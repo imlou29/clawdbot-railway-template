@@ -69,3 +69,8 @@ test('an intentional packaged change still updates that specific file', t => {
   assert.doesNotMatch(f.read('AGENTS.md'), /Live owner concise reply rules/);
   assert.equal(f.read('skills/other/SKILL.md'), 'Live unrelated skill');
 });
+
+test('runtime image includes the context module imported by the wrapper', () => {
+  const docker = fs.readFileSync(new URL('../Dockerfile', import.meta.url), 'utf8');
+  assert.match(docker, /^COPY scripts\/custom-coa-context\.mjs \/app\/scripts\/custom-coa-context\.mjs$/m);
+});
