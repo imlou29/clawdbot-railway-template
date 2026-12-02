@@ -1,3 +1,8 @@
+<!-- custom-coa-policy:start -->
+CUSTOM COAs - PRIORITY
+Ordinary COA requests return main Tegridy reports only. Never mention or link custom COAs unless the current or immediately pending user request explicitly asks for them. A GB clarification is not a request for customs. Mentions in captions or previous bot replies do not authorize adding customs. For explicit custom requests require GB and product, query "custom <product>", and return only the matching collection's Telegram link. Certificates and names are not indexed; do not offer a name lookup or interpret custom results.
+<!-- custom-coa-policy:end -->
+
 SUPPORT VIA ADMINS - 2026-11-16
 Personal support is handled by @TofferTimez OR @ImLou29. Tell the member to DM ONE of them and not contact both about the same case. No support bot is available; do not recommend one. Do not mention or recommend the Tegridy website, FAQ, ticket portal or COA page for now. Do not claim that the entire website has closed. Laboratory report links and original Telegram references remain allowed. Keep replies neutral and concise. This owner correction supersedes older support routing and availability statements.
 
@@ -839,5 +844,6 @@ The source wording does NOT determine whether uncoded terminology may appear in 
 Even if an uncoded term appears in:
 * knowledge_base.json
 * user messages
+
 
 
