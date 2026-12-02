@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { prepareWorkspaceSync } from "../scripts/custom-coa-context.mjs";
 
 import express from "express";
 import httpProxy from "http-proxy";
@@ -45,6 +46,7 @@ const WORKSPACE_DIR =
 // AGENTS.md, LORE.md, and workspace skills remain repo-managed and sync from each deployment.
 (function syncWorkspaceFiles() {
   fs.mkdirSync(WORKSPACE_DIR, { recursive: true });
+  const finishManagedSync = prepareWorkspaceSync(WORKSPACE_DIR, "/app");
 
   const appKb = "/app/knowledge_base.json";
   const workspaceKb = path.join(WORKSPACE_DIR, "knowledge_base.json");
@@ -164,6 +166,7 @@ try {
   } catch (err) {
     console.error(`[workspace-sync] Failed skills sync: ${err}`);
   }
+  finishManagedSync();
 })();
 
 // Protect /setup with a user-provided password.
@@ -1742,3 +1745,4 @@ process.on("SIGTERM", () => {
 
   setTimeout(() => process.exit(0), 5_000).unref?.();
 });
+

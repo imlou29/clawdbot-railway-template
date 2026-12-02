@@ -77,6 +77,7 @@ RUN printf '%s\n' '#!/usr/bin/env bash' 'exec node /openclaw/dist/entry.js "$@"'
   && chmod +x /usr/local/bin/openclaw
 
 COPY src ./src
+COPY scripts/custom-coa-context.mjs /app/scripts/custom-coa-context.mjs
 COPY knowledge_base.json /app/knowledge_base.json
 COPY AGENTS.md /app/AGENTS.md
 COPY LORE.md /app/LORE.md
@@ -91,3 +92,4 @@ EXPOSE 8080
 # Ensure PID 1 reaps zombies and forwards signals.
 ENTRYPOINT ["tini", "--"]
 CMD ["node", "src/server.js"]
+
